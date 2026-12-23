@@ -7,3 +7,4 @@ data/university.db
 .DS_Store
 data/uploads/
 *.log
+.env

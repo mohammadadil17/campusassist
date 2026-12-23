@@ -123,7 +123,7 @@ with st.sidebar:
     INSTITUTION = os.getenv("INSTITUTION_NAME", "Delhi Technological University")
     st.title("🎓 CampusAssist")
     st.caption(INSTITUTION)
-    student_id = st.text_input("Student ID or roll number", value="S1001",
+    student_id = st.text_input("Student ID or roll number", value=os.getenv("DEFAULT_STUDENT_ID", "S1001"),
                                help="Simulated login, e.g. S1001 or 23/CSE/01. Leave blank to act as anonymous user.").strip().upper()
     as_of = st.date_input("As-of date", value=date.today(),
                           help="Rules/documents are evaluated as effective on this date.")
