@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/chroma/
+data/university.db
+.pytest_cache/
+.DS_Store
+data/uploads/
+*.log
