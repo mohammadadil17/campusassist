@@ -1,0 +1,10 @@
+doc_id,title,issuer,authority_level,doc_type,version,effective_from,effective_to,supersedes,scope_programmes,scope_batches,provenance,retrieved_on,synthetic,file_name
+ACAD-REG-2024,Academic Regulations for B.Tech and M.Tech Programmes,Office of the Dean (Academics),1,regulation,3.1,2024-07-01,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,ACAD-REG-2024.pdf
+ACAD-2026-08,Circular: Revision of Minimum Attendance Requirement,Office of the Dean (Academics),2,circular,1.0,2026-08-01,,ACAD-REG-2024#7.2,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,ACAD-2026-08.pdf
+PLACE-POL-2025,Training and Placement Policy 2025,Training and Placement Cell (Registrar),2,circular,2.0,2025-06-01,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,PLACE-POL-2025.pdf
+CSE-NOTICE-2026-11,Department Notice: Placement Eligibility for CSE Students,"Head of Department, CSE",3,notice,1.0,2026-09-01,,,B.Tech CSE,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,CSE-NOTICE-2026-11.pdf
+FEE-NOTICE-2026,Examination Fee Notice 2026-27,Controller of Examinations,2,circular,1.0,2026-07-01,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,FEE-NOTICE-2026.pdf
+EXAM-CIRC-2027-01,Circular: Revised Supplementary Examination Fee,Controller of Examinations,2,circular,1.0,2027-01-15,,FEE-NOTICE-2026#2,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,EXAM-CIRC-2027-01.pdf
+STUDENT-FAQ-2026,Student Help-desk FAQ,Student Help Desk,4,faq,1.0,2026-09-15,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,STUDENT-FAQ-2026.pdf
+HOSTEL-NOTICE-A,Hostel Notice: Curfew Timings (Boys' Hostel Warden),Chief Warden Office,3,notice,1.0,2026-07-01,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,HOSTEL-NOTICE-A.pdf
+HOSTEL-NOTICE-B,Hostel Notice: Curfew Timings (Students Affairs),Dean of Student Affairs Office,3,notice,1.0,2026-07-01,,,ALL,ALL,Authored for hackathon (fictional university NIT-B),2026-12-21,Y,HOSTEL-NOTICE-B.pdf
