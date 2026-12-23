@@ -1,0 +1,196 @@
+{
+  "generated_at": "2026-12-21T13:00:47+00:00",
+  "mode": "llm",
+  "model": "qwen2.5:7b-instruct",
+  "ollama_url": "http://localhost:11434",
+  "temperature": 0.4,
+  "max_retries": 3,
+  "batch_size": 5,
+  "seed": 42,
+  "llm_calls": 7,
+  "calls": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 79.2
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 73.9
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 85.3
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 73.5
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 102.0
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 84.6
+    },
+    {
+      "attempt": 1,
+      "ok": true,
+      "seconds": 87.7
+    }
+  ],
+  "llm_errors": [
+    "S1007: missing record for HS201 -> filled by seeded generator",
+    "S1009: missing record for HS201 -> filled by seeded generator",
+    "S1017: missing record for HS201 -> filled by seeded generator",
+    "S1019: missing record for HS201 -> filled by seeded generator",
+    "S1027: missing record for HS201 -> filled by seeded generator",
+    "S1029: duplicate name 'Vivek Kumar' despite instruction (kept)",
+    "S1029: missing record for HS201 -> filled by seeded generator",
+    "S1035: duplicate name 'Aarti Chauhan' despite instruction (kept)"
+  ],
+  "edge_case_overrides": [
+    {
+      "student_id": "S1001",
+      "llm_values_before": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 8.7
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 7.85
+      }
+    },
+    {
+      "student_id": "S1002",
+      "llm_values_before": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2024,
+        "cgpa": 8.2
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 8.1
+      }
+    },
+    {
+      "student_id": "S1003",
+      "llm_values_before": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2024,
+        "cgpa": 8.4
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 7.2
+      }
+    },
+    {
+      "student_id": "S1004",
+      "llm_values_before": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2023,
+        "cgpa": 7.8
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2024,
+        "cgpa": 7.5
+      }
+    },
+    {
+      "student_id": "S1005",
+      "llm_values_before": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 7.5
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2024,
+        "cgpa": 7.4
+      }
+    },
+    {
+      "student_id": "S1006",
+      "llm_values_before": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2023,
+        "cgpa": 8.32
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 5.9
+      }
+    },
+    {
+      "student_id": "S1007",
+      "llm_values_before": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2024,
+        "cgpa": 7.85
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 7.0
+      }
+    },
+    {
+      "student_id": "S1008",
+      "llm_values_before": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2023,
+        "cgpa": 8.14
+      },
+      "forced": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2023,
+        "cgpa": 6.99
+      }
+    },
+    {
+      "student_id": "S1009",
+      "llm_values_before": {
+        "programme": "B.Tech CSE",
+        "batch_year": 2024,
+        "cgpa": 7.25
+      },
+      "forced": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2023,
+        "cgpa": 8.2
+      }
+    },
+    {
+      "student_id": "S1010",
+      "llm_values_before": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2023,
+        "cgpa": 8.56
+      },
+      "forced": {
+        "programme": "B.Tech ECE",
+        "batch_year": 2024,
+        "cgpa": 6.8
+      }
+    }
+  ],
+  "row_counts": {
+    "students": 35,
+    "courses": 7,
+    "attendance": 126,
+    "results": 126
+  }
+}

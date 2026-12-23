@@ -1,0 +1,5 @@
+Validation report for data/synthetic_students
+Row counts: students=35, courses=7, attendance=126, results=126
+ERRORS: 0
+WARNINGS: 0
+RESULT: PASS
