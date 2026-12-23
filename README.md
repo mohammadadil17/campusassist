@@ -24,7 +24,7 @@ A: CS201 Data Structures: NOT ELIGIBLE (attendance 78.0%, required >= 80%, rule 
 | **Upcoming changes** | Documents not yet in force are excluded from the answer but surfaced as upcoming changes |
 | **Deterministic eligibility tools** | Attendance, exam eligibility, supplementary eligibility, placement eligibility and *what-if* scenarios computed in Python over SQLite. Every threshold comes from a rule registry linked to a cited clause |
 | **Multi-step questions** | e.g. *"I failed Data Structures. If I pass the supplementary, will I be eligible for placement?"* — combines several tools and states its assumptions |
-| **Privacy & authorisation** | Identity only from the `X-Student-Id` header; requests for another student's data (by ID, name or "my friend's…") are refused |
+| **Privacy & authorisation** | Identity only from the `X-Student-Id` header (student ID or roll number, e.g. `S1001` or `23/CSE/01`); requests for another student's data (by ID, name or "my friend's…") are refused |
 | **Prompt-injection defence** | Document text is treated as untrusted data; instruction-like lines are stripped before reaching the model and logged |
 | **Live ingestion** | `POST /ingest` adds PDF, DOCX, TXT/MD or image documents while the system is running — searchable immediately, no restart |
 | **OCR** | Scanned PDFs and images via Tesseract, with OpenCV preprocessing that removes table grid lines so table rows survive OCR |
@@ -137,7 +137,7 @@ EVAL_SET=eval_set_50.json EVAL_REPORT=EVALUATION_50.md EVAL_RESULTS=results_50.j
 | `GET /health` | Status of API, vector store, SQLite and LLM |
 | `GET /audit/{trace_id}` | Full audit record for one response |
 | `GET /sources` | Source register |
-| `GET /students/{id}/summary` | The logged-in student's own records (header must match) |
+| `GET /students/me/summary` | The logged-in student's own records (from the header) |
 
 ```bash
 curl -s -X POST localhost:8000/ask -H 'Content-Type: application/json' \

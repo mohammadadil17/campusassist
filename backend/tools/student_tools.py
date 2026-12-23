@@ -144,7 +144,9 @@ def get_academic_summary(student_id: str, as_of: str) -> dict:
     if not profile:
         return {"error": "unknown student"}
     with connection() as conn:
-        name = conn.execute("SELECT full_name FROM students WHERE student_id=?", (student_id,)).fetchone()[0]
+        row = conn.execute("SELECT full_name, roll_number, graduation_year FROM students WHERE student_id=?",
+                           (student_id,)).fetchone()
+        name, roll, grad = row["full_name"], row["roll_number"], row["graduation_year"]
     rule = R.get_rule("min_attendance_pct", as_of, profile["programme"], profile["batch_year"])
     thr = R.as_float(rule["value"]) if rule["status"] == "ok" else None
     courses = []
@@ -155,5 +157,6 @@ def get_academic_summary(student_id: str, as_of: str) -> dict:
         courses.append({**c, "classes_held": att.get("classes_held"), "classes_attended": att.get("classes_attended"),
                         "attendance_pct": pct, "meets_threshold": (pct >= thr) if (pct is not None and thr is not None) else None,
                         "result": res.get("result"), "total_marks": res.get("total_marks")})
-    return {"student": {**profile, "name": name, "batch": profile["batch_year"]}, "courses": courses,
+    return {"student": {**profile, "name": name, "batch": profile["batch_year"],
+                        "roll_number": roll, "graduation_year": grad}, "courses": courses,
             "threshold_pct": thr, "rule_id": rule.get("rule", {}).get("rule_id")}

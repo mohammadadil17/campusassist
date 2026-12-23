@@ -13,6 +13,7 @@ services:
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
       MOCK_LLM: ${MOCK_LLM:-false}
+      INSTITUTION_NAME: ${INSTITUTION_NAME:-Delhi Technological University}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     healthcheck:
@@ -31,6 +32,7 @@ services:
       - "8501:8501"
     environment:
       API_URL: http://api:8000
+      INSTITUTION_NAME: ${INSTITUTION_NAME:-Delhi Technological University}
     depends_on:
       api:
         condition: service_healthy

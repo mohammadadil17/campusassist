@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS students (
     batch_year INTEGER NOT NULL,
     current_semester INTEGER NOT NULL CHECK (current_semester BETWEEN 1 AND 10),
     cgpa REAL NOT NULL CHECK (cgpa BETWEEN 0 AND 10),
-    active_backlogs INTEGER NOT NULL CHECK (active_backlogs >= 0)
+    active_backlogs INTEGER NOT NULL CHECK (active_backlogs >= 0),
+    roll_number TEXT UNIQUE,          -- optional institutional roll number (login alias)
+    graduation_year INTEGER           -- optional
 );
 CREATE TABLE IF NOT EXISTS courses (
     course_code TEXT PRIMARY KEY,
@@ -102,6 +104,11 @@ def connection():
 def init_db() -> None:
     with connection() as conn:
         conn.executescript(SCHEMA)
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(students)")}
+        for col, typ in (("roll_number", "TEXT"), ("graduation_year", "INTEGER")):  # migrate older DBs
+            if col not in cols:
+                conn.execute(f"ALTER TABLE students ADD COLUMN {col} {typ}")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_students_roll ON students(roll_number)")
 
 
 if __name__ == "__main__":

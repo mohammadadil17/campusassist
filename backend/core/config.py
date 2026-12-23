@@ -31,3 +31,5 @@ RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
 RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "20"))
 RERANK_MIN_SCORE = float(os.getenv("RERANK_MIN_SCORE", "-9.0"))  # calibrated: answerable >= +3.2, unanswerable <= -10.2
 RERANK_MAX_DISTANCE = float(os.getenv("RERANK_MAX_DISTANCE", "0.85"))  # looser recall gate when the cross-encoder decides
+
+INSTITUTION_NAME = os.getenv("INSTITUTION_NAME", "Delhi Technological University")

@@ -1,4 +1,4 @@
-"""Streamlit UI for the NIT-B Student Services Assistant.
+"""Streamlit UI for CampusAssist, the student services assistant.
 
 Talks only to the FastAPI backend (API_URL). Never crashes on API errors.
 """
@@ -13,7 +13,7 @@ import streamlit as st
 API_URL = os.getenv("API_URL", "http://localhost:8000").rstrip("/")
 TIMEOUT = float(os.getenv("UI_TIMEOUT", "300"))
 
-st.set_page_config(page_title="NIT-B Student Services Assistant", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="CampusAssist", page_icon="🎓", layout="wide")
 
 BADGE_COLORS = {
     "retrieved_fact": "#1f77b4",
@@ -120,9 +120,11 @@ if "pending_question" not in st.session_state:
     st.session_state.pending_question = None
 
 with st.sidebar:
-    st.title("🎓 NIT-B Assistant")
-    student_id = st.text_input("Logged-in student ID", value="S1001",
-                               help="Simulated session. Leave blank to act as anonymous user.").strip().upper()
+    INSTITUTION = os.getenv("INSTITUTION_NAME", "Delhi Technological University")
+    st.title("🎓 CampusAssist")
+    st.caption(INSTITUTION)
+    student_id = st.text_input("Student ID or roll number", value="S1001",
+                               help="Simulated login, e.g. S1001 or 23/CSE/01. Leave blank to act as anonymous user.").strip().upper()
     as_of = st.date_input("As-of date", value=date.today(),
                           help="Rules/documents are evaluated as effective on this date.")
     if st.button("Clear chat"):
@@ -145,14 +147,17 @@ with st.sidebar:
     if not student_id:
         st.info("Enter a student ID to view records.")
     else:
-        summary, serr = api_call("GET", f"/students/{student_id}/summary", student_id=student_id,
+        summary, serr = api_call("GET", "/students/me/summary", student_id=student_id,
                                  params={"as_of_date": as_of.isoformat()}, timeout=30)
         if serr:
             st.warning(serr)
         else:
             stu = summary.get("student") or {}
-            st.markdown(f"**{stu.get('name', student_id)}** · {stu.get('programme', '')} "
-                        f"{stu.get('batch', '')}")
+            st.markdown(f"**{stu.get('name', student_id)}** · {stu.get('programme', '')}")
+            details = [f"Roll no. {stu['roll_number']}" if stu.get("roll_number") else stu.get("student_id", ""),
+                       f"Batch {stu.get('batch', '')}",
+                       f"Class of {stu['graduation_year']}" if stu.get("graduation_year") else ""]
+            st.caption(" · ".join(d for d in details if d))
             m1, m2 = st.columns(2)
             m1.metric("CGPA", stu.get("cgpa", "-"))
             m2.metric("Backlogs", stu.get("active_backlogs", "-"))

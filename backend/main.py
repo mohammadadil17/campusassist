@@ -29,8 +29,13 @@ def _startup() -> None:
 
 
 def _sid(x_student_id: str | None) -> str | None:
+    """Identity from the header only. Accepts a student ID (S1001) or a roll number (23/CSE/01)."""
     sid = (x_student_id or "").strip().upper()
-    return sid or None
+    if not sid:
+        return None
+    with connection() as conn:
+        row = conn.execute("SELECT student_id FROM students WHERE UPPER(roll_number) = ?", (sid,)).fetchone()
+    return row[0] if row else sid
 
 
 @app.post("/ask", response_model=AskResponse)
@@ -97,6 +102,22 @@ def sources():
 def rules():
     with connection() as conn:
         return [dict(r) for r in conn.execute("SELECT * FROM rule_registry ORDER BY parameter, effective_from")]
+
+
+@app.get("/students/me/summary")
+def my_summary(x_student_id: str | None = Header(default=None), as_of_date: str | None = Query(default=None)):
+    sid = _sid(x_student_id)
+    if not sid:
+        raise HTTPException(401, "Log in (X-Student-Id header) to view your records.")
+    out = get_academic_summary(sid, as_of_date or precedence.today())
+    if "error" in out:
+        raise HTTPException(404, out["error"])
+    return out
+
+
+@app.get("/config")
+def ui_config():
+    return {"institution_name": config.INSTITUTION_NAME}
 
 
 @app.get("/students/{student_id}/summary")
