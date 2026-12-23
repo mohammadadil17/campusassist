@@ -1,0 +1,51 @@
+name: campusassist
+
+services:
+  api:
+    build: .
+    image: campusassist:latest
+    container_name: campusassist-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data          # persists SQLite DB, ChromaDB, uploads
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b-instruct}
+      MOCK_LLM: ${MOCK_LLM:-false}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 120s
+    restart: unless-stopped
+
+  ui:
+    image: campusassist:latest
+    container_name: campusassist-ui
+    command: ["streamlit", "run", "frontend/app.py", "--server.port", "8501", "--server.address", "0.0.0.0", "--server.headless", "true"]
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Optional: run Ollama in Docker instead of on the host.
+  # Uncomment, set OLLAMA_URL=http://ollama:11434 for the api service, then:
+  #   docker compose exec ollama ollama pull qwen2.5:7b-instruct
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: nitb-ollama
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_models:/root/.ollama
+
+# volumes:
+#   ollama_models:
